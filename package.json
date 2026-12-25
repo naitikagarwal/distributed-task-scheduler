@@ -1,0 +1,31 @@
+{
+  "name": "distributed-task-scheduler",
+  "version": "1.0.0",
+  "description": "A fault-tolerant, high-precision distributed task scheduler built in **TypeScript**, modeled after the architecture from *\"Distributed Task Scheduler: System Design Interview\"* (inspired by systems like AWS Step Functions). Designed to run **100% locally and free** using Node.js and Docker Compose.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "concurrently -n gateway,tasks,relay,sched,worker \"npx tsx services/api-gateway/src/index.ts\" \"npx tsx services/task-service/src/index.ts\" \"npx tsx services/relay/src/index.ts\" \"npx tsx services/scheduler/src/index.ts\" \"npx tsx services/worker/src/index.ts\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/amqplib": "^0.10.8",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "amqplib": "^2.4.5",
+    "cassandra-driver": "^4.10.0",
+    "cron-parser": "^5.12.0",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.10",
+    "ioredis": "^6.2.0",
+    "pg": "^8.23.1"
+  }
+}
